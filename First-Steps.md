@@ -16,11 +16,11 @@ If you’re here, you probably already have a device in mind that you wish to po
 
 ## Source availability
 
-Your device must have its Linux kernel source publicly available. The source code required to build LineageOS 16.0 must also be available. Both of these should be available if your device has a LineageOS 16.0 port, or a port of a LineageOS derivative based on these versions.
+Your device must have its Linux kernel source publicly available. The source code required to build LineageOS 16.0 must also be available. Both of these should be available if your device has a LineageOS 16.0 port or a port of a LineageOS derivative based on these versions.
 
 ## Kernel
 
-Halium currently requires a device with a Linux kernel version greater than or equal to 3.10.0. According to the systemd v217 README, older device kernels are not compatible with systemd v217 or newer. You may learn your device’s kernel version by finding “Kernel Version” in the About page of your Android settings. The kernel version can also be found in the Makefile at the top level of any Linux kernel source tree.
+Halium currently requires a device with a Linux kernel version greater than or equal to 3.10.0. According to the systemd v217 README, older device kernels are not compatible with systemd v217 or newer. You may learn your device’s kernel version by finding “Kernel Version” on the About page of your Android settings. The kernel version can also be found in the Makefile at the top level of any Linux kernel source tree.
 
 Some Halium distributions may use a kernel as old as 3.4, such as Ubuntu Touch.
 
@@ -64,9 +64,9 @@ Install the required dependencies:
   libx11-dev:i386 libreadline6-dev:i386 libgl1-mesa-glx:i386 \
   libgl1-mesa-dev g++-multilib mingw-w64-i686-dev tofrodos \
   python3-markdown libxml2-utils xsltproc zlib1g-dev:i386 schedtool \
-  liblz4-tool bc lzop imagemagick libncurses5 rsync```
+  liblz4-tool bc lzop imagemagick libncurses5 rsync libssl-dev```
 
-You also need to install `repo` to manage source of Halium.
+You also need to install `repo` to manage the source of Halium.
 
 ```wget https://storage.googleapis.com/git-repo-downloads/repo -O /bin/repo;
 chmod +x /bin/repo;```
