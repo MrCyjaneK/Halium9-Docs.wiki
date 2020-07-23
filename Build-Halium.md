@@ -50,6 +50,9 @@ You should also push your changes to GitHub (TODO: Document how?)
 
 Now you are ready to build halium-boot
 
-```mka halium-boot```
+```mka mkbootimg```
+
+```export USE_HOST_LEX=yes
+mka halium-boot```
 
 Now you can install Ubuntu Touch (or other distros, idk I'm using UT)
