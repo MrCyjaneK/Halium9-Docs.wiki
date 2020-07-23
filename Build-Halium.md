@@ -18,7 +18,8 @@ Make sure that you have android 9, and boot your device into bootloader, and set
 
 Then create the skeleton for your device in fixup-mountpoints, right before the `*)`:
 
-```"[codename]")
+```
+    "[codename]")
     sed -i \
         [replacements, one per line]
         "$@"
@@ -52,7 +53,9 @@ Now you are ready to build halium-boot
 
 ```mka mkbootimg```
 
-```export USE_HOST_LEX=yes
-mka halium-boot```
+```
+export USE_HOST_LEX=yes
+mka halium-boot
+```
 
 Now you can install Ubuntu Touch (or other distros, idk I'm using UT)
