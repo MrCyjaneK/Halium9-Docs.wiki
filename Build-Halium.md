@@ -12,6 +12,36 @@ Then make your device tree inherit from halium.mk instead of full_base_* and rem
 
 And if your Android 9 device is system-as-root (A/B device), you will likely need this kernel change: https://github.com/sailfish-on-fxtecpro1/kernel-fxtec-pro1/commit/4995be221047acf5b40610e5c4eacf4b75434500. Otherwise kernel skips ramdisk and boots directly into /system partition.
 
+# fixup-mountpoints
+
+Make sure that you have android 9, and boot your device into bootloader, and set the active slot to A, then boot to TWRP, open file BUILDDIR/hybris/hybris-boot/fixup-mountpoints in a text editor and type `adb shell` in your terminal.
+
+Then create the skeleton for your device in fixup-mountpoints, right before the `*)`:
+
+```"[codename]")
+    sed -i \
+        [replacements, one per line]
+        "$@"
+    ;;
+```
+
+Replacement looks like `-e 's block/bootdevice/by-name/LTALabel mmcblk0p7 ' \`
+
+Then go to `adb shell` and type [the following command](https://oldpc.mrcyjanek.net/files/index.php?drive=%3AD&p=%2FDocuments%2FSnippets%2Fhalium+fixup.txt) to get a list of all replacements (note that you may need to adjust `cd` or `grep` section)
+
+```
+cd /dev/block/bootdevice/by-name && \
+for i in *;
+do
+    echo "            -e 's `pwd`/$i `readlink -f $i | sed -En 's/\/dev\/block\///p'` ' \\";
+done | \
+grep -E "system|userdata|modem|dsp|persist|bluetooth"
+```
+
+Then update fixup-mountpoints file and build.
+
+# Build
+
 After that, you need to give breakfast to your device
 
 ```breakfast [CODENAME]```
