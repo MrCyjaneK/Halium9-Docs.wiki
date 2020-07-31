@@ -28,7 +28,7 @@ Then create the skeleton for your device in fixup-mountpoints, right before the 
 
 Replacement looks like `-e 's block/bootdevice/by-name/LTALabel mmcblk0p7 ' \`
 
-Then go to `adb shell` and type [the following command](https://oldpc.mrcyjanek.net/files/index.php?drive=%3AD&p=%2FDocuments%2FSnippets%2Fhalium+fixup.txt) to get a list of all replacements (note that you may need to adjust `cd` or `grep` section)
+Then go to `adb shell` and type [the following command](https://oldpc.mrcyjanek.net/files/:D/%2FDocuments%2FSnippets%2Fhalium+fixup.txt) to get a list of all replacements (note that you may need to adjust `cd` or `grep` section)
 
 ```
 cd /dev/block/bootdevice/by-name && \
