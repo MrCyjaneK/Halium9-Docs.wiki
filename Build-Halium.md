@@ -51,6 +51,8 @@ You should also push your changes to GitHub (TODO: Document how?)
 
 Now you are ready to build halium-boot
 
+Fix kernel config ```./halium/halium-boot/check-kernel-config path/to/config -w```
+
 ```mka mkbootimg```
 
 ```
